@@ -5,8 +5,8 @@ say **"over"**, your words go straight into your Claude Code session, with no ke
 
 Speech-to-text runs on your Mac (Whisper on Apple Silicon), so your audio never leaves your machine.
 
-![A voice message arriving in a Claude Code session](docs/screenshot.png)
-<sub>What a voice message looks like in Claude Code: it arrives as `voice: …` and Claude gets to work.</sub>
+![Demo: talking to Claude Code hands-free with claudie-talkie](docs/demo.gif)
+<sub>The captions show what was said. The waits are sped up 2×.</sub>
 
 > An unofficial fan project, not affiliated with or endorsed by Anthropic.
 
@@ -54,6 +54,9 @@ claudie-talkie
 
 That's it: start talking. `claudie-talkie` is just `claude` with the voice channel switched on, so
 any `claude` options still work (`claudie-talkie --continue`, `claudie-talkie --model opus`, …).
+
+![A voice message arriving in a Claude Code session](docs/screenshot.png)
+<sub>What a voice message looks like in Claude Code: it arrives as `voice: …` and Claude gets to work.</sub>
 
 **First launch:**
 - **Confirm loading the development channel.** Claude Code asks because claudie-talkie isn't an
