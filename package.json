@@ -1,0 +1,12 @@
+{
+  "name": "claudie-talkie",
+  "version": "1.0.0",
+  "description": "Hands-free voice input for Claude Code: talk, pause (or say \"over\"), and it's sent.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

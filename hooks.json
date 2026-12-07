@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "mkdir -p /tmp/claudie-talkie && echo busy > /tmp/claudie-talkie/$PPID" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "mkdir -p /tmp/claudie-talkie && echo idle > /tmp/claudie-talkie/$PPID" } ] }
+    ],
+    "Notification": [
+      { "matcher": "idle_prompt",
+        "hooks": [ { "type": "command", "command": "mkdir -p /tmp/claudie-talkie && echo idle > /tmp/claudie-talkie/$PPID" } ] }
+    ]
+  }
+}

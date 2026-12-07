@@ -1,0 +1,5 @@
+node_modules/
+listener/.venv/
+talkie.log
+.claude/
+.DS_Store

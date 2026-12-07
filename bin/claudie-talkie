@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# claudie-talkie: start Claude Code with hands-free voice input.
+# Any arguments go straight to `claude` (e.g. `claudie-talkie --continue`).
+# Voice options go in TALKIE_ARGS, e.g. TALKIE_ARGS="--lang ru --code-word roger" claudie-talkie
+set -euo pipefail
+
+# Resolve the repo folder, following the symlink that install.sh puts on the PATH.
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  [[ "$src" != /* ]] && src="$dir/$src"
+done
+ROOT="$(cd -P "$(dirname "$src")/.." && pwd)"
+
+if [ ! -x "$ROOT/listener/.venv/bin/python" ] || [ ! -d "$ROOT/node_modules" ]; then
+  echo "claudie-talkie isn't installed yet. Run: $ROOT/install.sh" >&2
+  exit 1
+fi
+
+if pgrep -f "$ROOT/listener/listen.py" >/dev/null 2>&1; then
+  echo "Heads-up: another claudie-talkie session is already listening." >&2
+  echo "Both sessions would hear (and act on) everything you say." >&2
+  read -r -p "Start anyway? [y/N] " ok
+  [[ "$ok" =~ ^[Yy]$ ]] || exit 0
+fi
+
+# The MCP server is passed inline, so nothing is written to your Claude config.
+mcp=$(node -e 'console.log(JSON.stringify({mcpServers:{voice:{command:"node",args:[process.argv[1]]}}}))' \
+  "$ROOT/server.mjs")
+
+exec claude \
+  --mcp-config "$mcp" \
+  --settings "$ROOT/hooks.json" \
+  --dangerously-load-development-channels server:voice \
+  "$@"
